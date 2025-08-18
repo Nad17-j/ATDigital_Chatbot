@@ -1,4 +1,4 @@
-# main.py
+
 from fastapi import FastAPI, Query
 from pathlib import Path
 from sentence_transformers import SentenceTransformer, util
@@ -18,10 +18,6 @@ model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
 texts = [item['text'] for item in DATA]
 embeddings = model.encode(texts, convert_to_tensor=True)
 
-@app.get("/")
-def root():
-    return {"message": "Welcome to the AT Digital Chatbot API"}
-
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -35,24 +31,6 @@ def ask(question: str = Query(..., description="User's question")):
     # Encode the question
     q_embedding = model.encode(question, convert_to_tensor=True)
     # Compute similarity
-    scores = util.pytorch_cos_sim(q_embedding, embeddings)[0]
-    best_idx = scores.argmax().item()
-    return {
-        "answer": DATA[best_idx]['text'],
-        "page": DATA[best_idx]['page'],
-        "url": DATA[best_idx]['url']
-    }
-
-if not DATA_PATH.exists():
-    raise FileNotFoundError(f"Could not find data file at: {DATA_PATH}")
-
-# Validation guard for empty or malformed customer queries
-@app.get("/ask")
-def ask(question: str = Query(..., min_length=3, description="User's question")):
-    if not question.strip():
-        return {"error": "Question cannot be empty"}
-    
-    q_embedding = model.encode(question, convert_to_tensor=True)
     scores = util.pytorch_cos_sim(q_embedding, embeddings)[0]
     best_idx = scores.argmax().item()
     return {
