@@ -42,9 +42,33 @@ ng serve
 
 Your frontend will run at: http://localhost:4200
 
-### Testing
 
-You can test by typing any question related to your dataset into the chatbot interface. It should show the answer and a source page link.
+### AI Model & Preprocessing
+
+The chatbot logic is in `chatbot1_logic.ipynb`.  
+
+**Steps to train / preprocess:**
+1. Open `chatbot1_logic.ipynb` in Google Colab.
+2. Run all cells to preprocess the dataset (`atdigital.json`) and generate embeddings.
+3. The notebook will create `faq_index.pt` in the `data/` folder.
+4. The backend uses this file to answer questions.
+
+### Dataset & Questions
+
+- Dataset: `data/atdigital.json`
+- The chatbot is trained to answer **15 distinct types of questions** based on this dataset.
+- You can extend the dataset by adding more Q/A pairs in JSON format.
+
+
+### Testing the Chatbot
+
+1. Start the backend (`uvicorn main:app --reload`).
+2. Start the frontend (`ng serve`).
+3. Open your browser at `http://localhost:4200`.
+4. Type a question. The chatbot will show:
+   - Answer from the dataset
+   - The source page URL
+
 
 ### License
 This project is licensed under the MIT License. See the LICENSE file for details.
