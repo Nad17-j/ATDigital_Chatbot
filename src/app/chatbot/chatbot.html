@@ -1,0 +1,26 @@
+<!--chatbot.html-->
+
+<div class="chat-container">
+  <div class="chat-header">
+    <h3>AT Digital Chatbot</h3>
+  </div>
+
+  <div class="chat-messages" #messagesContainer>
+    <div *ngFor="let msg of messages" [ngClass]="{'user-message': msg.from === 'user', 'bot-message': msg.from === 'bot'}">
+      <p>{{ msg.text }}</p>
+    </div>
+  </div>
+
+  <form (submit)="sendMessage()" class="chat-input-form">
+    <input
+      [(ngModel)]="inputMessage"
+      name="message"
+      placeholder="Type your message..."
+      autocomplete="off"
+      required
+    />
+    <button type="submit" [disabled]="loading">Send</button>
+  </form>
+</div>
+
+
